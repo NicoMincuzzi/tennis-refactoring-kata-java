@@ -22,4 +22,8 @@ public enum ScoreValue {
                 .findFirst()
                 .map(it -> it.formattedValue).orElse("");
     }
+
+    public static boolean isForty(int value) {
+        return value >= FORTY.value;
+    }
 }

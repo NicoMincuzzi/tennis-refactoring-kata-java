@@ -41,6 +41,14 @@ public class Player {
         return formatter.format(name);
     }
 
+    public int scoreDifferenceThan(Player other) {
+        return score.calculateDifferenceThan(other.score);
+    }
+
+    public String formattedScore() {
+        return score.formatValue();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -52,13 +60,5 @@ public class Player {
     @Override
     public int hashCode() {
         return Objects.hashCode(name);
-    }
-
-    public int scoreDifferenceThan(Player other) {
-        return score.calculateDifferenceThan(other.score);
-    }
-
-    public String formattedScore() {
-        return score.formatValue();
     }
 }

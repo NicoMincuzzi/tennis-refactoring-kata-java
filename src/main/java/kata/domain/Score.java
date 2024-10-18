@@ -23,6 +23,15 @@ public class Score {
         return value >= 4;
     }
 
+
+    public int calculateDifferenceThan(Score score) {
+        return value - score.value;
+    }
+
+    public String formatValue() {
+        return ScoreValue.formattedScore(value);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -36,11 +45,4 @@ public class Score {
         return Objects.hashCode(value);
     }
 
-    public int calculateDifferenceThan(Score score) {
-        return value - score.value;
-    }
-
-    public String formatValue() {
-        return ScoreValue.formattedScore(value);
-    }
 }
