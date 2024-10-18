@@ -1,33 +1,46 @@
 package kata.domain;
 
-import static java.util.Arrays.stream;
+import kata.infrastructure.Formatter;
+
+import java.util.Objects;
 
 public class Score {
-    private int score;
+    private int value;
 
-    public Score(int score) {
-        this.score = score;
+    public Score(int value) {
+        this.value = value;
     }
 
-    public enum ScoreValue {
-        LOVE(0, "Love"),
-        FIFTEEN(1, "Fifteen"),
-        THIRTY(2, "Thirty"),
-        FORTY(3, "Forty");
+    public void increase() {
+        value += 1;
+    }
 
-        private final int value;
-        private final String formattedValue;
+    public String format(Formatter formatter) {
+        return formatter.format(String.valueOf(value));
+    }
 
-        ScoreValue(int value, String formattedValue) {
-            this.value = value;
-            this.formattedValue = formattedValue;
-        }
+    public boolean isAdvantage() {
+        return value >= 4;
+    }
 
-        public static String formattedScore(int score) {
-            return stream(values())
-                    .filter(it -> it.value == score)
-                    .findFirst()
-                    .map(it -> it.formattedValue).orElse("");
-        }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Score score1 = (Score) o;
+        return value == score1.value;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(value);
+    }
+
+    public int calculateDifferenceThan(Score score) {
+        return value - score.value;
+    }
+
+    public String formatValue() {
+        return ScoreValue.formattedScore(value);
     }
 }
