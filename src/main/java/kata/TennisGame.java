@@ -1,19 +1,25 @@
 package kata;
 
+import kata.domain.Player;
+import kata.domain.Score;
+
+import static kata.domain.Player.newPlayer;
+import static kata.domain.Score.ScoreValue.formattedScore;
+
 public class TennisGame {
 
     private int m_score1 = 0;
     private int m_score2 = 0;
-    private String player1Name;
-    private String player2Name;
+    private Player player1;
+    private Player player2;
 
     public TennisGame(String player1Name, String player2Name) {
-        this.player1Name = player1Name;
-        this.player2Name = player2Name;
+        this.player1 = new Player(player1Name, new Score(0));
+        this.player2 = new Player(player2Name, new Score(0));
     }
 
     public void wonPoint(String playerName) {
-        if (playerName == "player1") {
+        if (this.player1.equals(newPlayer(playerName))) {
             m_score1 += 1;
             return;
         }
@@ -62,22 +68,9 @@ public class TennisGame {
     }
 
     private String defautResult() {
-        return formatScoreBy(m_score1)
+        return formattedScore(m_score1)
                 .concat("-")
-                .concat(formatScoreBy(m_score2));
+                .concat(formattedScore(m_score2));
     }
 
-    private static String formatScoreBy(int tempScore) {
-        switch (tempScore) {
-            case 0:
-                return "Love";
-            case 1:
-                return "Fifteen";
-            case 2:
-                return "Thirty";
-            case 3:
-                return "Forty";
-        }
-        return "";
-    }
 }
