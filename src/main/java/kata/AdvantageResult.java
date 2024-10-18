@@ -1,39 +1,33 @@
 package kata;
 
-import kata.domain.Player;
-import kata.infrastructure.AdvantageFormatter;
-import kata.infrastructure.WinFormatter;
+import kata.domain.Players;
 
-public class AdvantageResult implements Result{
-    private final Player player1;
-    private final Player player2;
+public class AdvantageResult implements Result {
+    private final Players players;
 
-    public AdvantageResult(Player player1, Player player2) {
-        this.player1 = player1;
-        this.player2 = player2;
+    public AdvantageResult(Players players) {
+        this.players = players;
     }
 
     @Override
     public boolean canApply() {
-        return player1.isAdvantage() || player2.isAdvantage();
+        return players.areAdvantage();
     }
 
     @Override
     public String execute() {
-        int minusResult = player1.scoreDifferenceThan(player2);
-
-        if (minusResult == 1) {
-            return player1.advantageResult(new AdvantageFormatter());
+        if (players.advantageIsPlusOne()) {
+            return players.advantageResultWhenPlusOne();
         }
 
-        if (minusResult == -1) {
-            return player2.advantageResult(new AdvantageFormatter());
+        if (players.advantageIsMinusOne()) {
+            return players.advantageResultWhenMinusOne();
         }
 
-        if (minusResult >= 2) {
-            return player1.winResult(new WinFormatter());
+        if (players.advantageIsMoreOne()) {
+            return players.advantageResultWhenMoreOne();
         }
 
-        return player2.winResult(new WinFormatter());
+        return players.advantageResultWhenLessMinusOne();
     }
 }

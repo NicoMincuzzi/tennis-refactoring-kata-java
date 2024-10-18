@@ -1,24 +1,21 @@
 package kata;
 
-import kata.domain.Player;
-import kata.infrastructure.TieFormatter;
+import kata.domain.Players;
 
 public class TieResult implements Result {
-    private final Player player1;
-    private final Player player2;
+    private final Players players;
 
-    public TieResult(Player player1, Player player2) {
-        this.player1 = player1;
-        this.player2 = player2;
+    public TieResult(Players players) {
+        this.players = players;
     }
 
     @Override
     public boolean canApply() {
-        return player1.isTieThan(player2);
+        return players.areTie();
     }
 
     @Override
     public String execute() {
-        return player1.tieResult(new TieFormatter());
+        return players.showTieResult();
     }
 }

@@ -4,6 +4,8 @@ import kata.infrastructure.Formatter;
 
 import java.util.Objects;
 
+import static kata.domain.ScoreValue.formattedScore;
+
 public class Score {
     private int value;
 
@@ -23,13 +25,12 @@ public class Score {
         return value >= 4;
     }
 
-
     public int calculateDifferenceThan(Score score) {
         return value - score.value;
     }
 
     public String formatValue() {
-        return ScoreValue.formattedScore(value);
+        return formattedScore(value);
     }
 
     @Override

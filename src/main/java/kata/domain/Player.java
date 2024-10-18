@@ -21,8 +21,8 @@ public class Player {
         this.score.increase();
     }
 
-    public boolean isTieThan(Player player2) {
-        return score.equals(player2.score);
+    public boolean isTieThan(Player other) {
+        return score.equals(other.score);
     }
 
     public boolean isAdvantage() {
