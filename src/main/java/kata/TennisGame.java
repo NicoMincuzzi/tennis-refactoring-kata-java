@@ -4,7 +4,7 @@ import java.util.List;
 
 public class TennisGame {
 
-    private final MatchScore matchScore;
+    private final Match match;
     private static final List<ScoreCalculator> calculateScoreSteps = List.of(new TieScoreCalculator(),
             new AdvantageScoreCalculator(),
             new RegularScoreCalculator()
@@ -14,17 +14,17 @@ public class TennisGame {
         Player player1 = new Player(player1Name);
         Player player2 = new Player(player2Name);
 
-        this.matchScore = new MatchScore(player1, player2);
+        this.match = new Match(player1, player2, new Score());
     }
 
     public void wonPoint(String playerName) {
-        this.matchScore.increaseScoreOf(playerName);
+        this.match.increaseScoreOf(playerName);
     }
 
     public String getScore() {
         return calculateScoreSteps.stream()
-                .filter(scoreCalculator -> scoreCalculator.when(matchScore))
-                .map(scoreCalculator -> scoreCalculator.apply(matchScore))
+                .filter(scoreCalculator -> scoreCalculator.when(match))
+                .map(scoreCalculator -> scoreCalculator.apply(match))
                 .findFirst()
                 .orElseThrow();
     }

@@ -4,27 +4,27 @@ import java.util.Objects;
 
 public class Player {
     private final String name;
-    private final Score score;
+    private final Point point;
 
     public Player(String name) {
         this.name = name;
-        this.score = Score.empty();
+        this.point = Point.empty();
     }
 
-    public void increaseScore() {
-        score.increase();
+    public void increasePoint() {
+        point.increase();
     }
 
     public String getName() {
         return name;
     }
 
-    public Score getScore() {
-        return score;
+    public Point getScore() {
+        return point;
     }
 
-    public int getScoreValue() {
-        return score.getValue();
+    public int getPoints() {
+        return point.getValue();
     }
 
     @Override

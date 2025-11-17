@@ -1,6 +1,6 @@
 package kata;
 
-public class WinScoreFormatter {
+public class WinScoreFormatter implements ScoreFormatter {
     public String apply(String... values) {
         String value = values[0];
 

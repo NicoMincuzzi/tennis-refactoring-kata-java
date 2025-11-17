@@ -2,18 +2,18 @@ package kata;
 
 public class RegularScoreCalculator implements ScoreCalculator {
     @Override
-    public boolean when(MatchScore matchScore) {
-        return matchScore.isRegular();
+    public boolean when(Match match) {
+        return match.isRegular();
     }
 
     @Override
-    public String apply(MatchScore matchScore) {
-        int i1 = matchScore.getPlayer1().getScoreValue();
-        int i2 = matchScore.getPlayer2().getScoreValue();
+    public String apply(Match match) {
+        int i1 = match.getPlayer1().getPoints();
+        int i2 = match.getPlayer2().getPoints();
 
 
-        String pointPlayer1 = Point.getTextByNumberOfPoints(i1);
-        String pointPlayer2 = Point.getTextByNumberOfPoints(i2);
+        String pointPlayer1 = TennisPoint.getTextByNumberOfPoints(i1);
+        String pointPlayer2 = TennisPoint.getTextByNumberOfPoints(i2);
 
         return new RegularScoreFormatter().apply(pointPlayer1, pointPlayer2);
     }

@@ -2,19 +2,19 @@ package kata;
 
 public class AdvantageScoreCalculator implements ScoreCalculator {
     @Override
-    public boolean when(MatchScore matchScore) {
-        return matchScore.isAdvantageStage();
+    public boolean when(Match match) {
+        return match.isAdvantageStage();
     }
 
     @Override
-    public String apply(MatchScore matchScore) {
+    public String apply(Match match) {
 
-        if (matchScore.isAdvantagePlayer1())
-            return new AdvantageScoreFormatter().apply(matchScore.getPlayer1().getName());
-        if (matchScore.isAdvantagePlayer2())
-            return new AdvantageScoreFormatter().apply(matchScore.getPlayer2().getName());
-        if (matchScore.isWonPointPlayer1())
-            return new WinScoreFormatter().apply(matchScore.getPlayer1().getName());
-        return new WinScoreFormatter().apply(matchScore.getPlayer2().getName());
+        if (match.isAdvantagePlayer1())
+            return new AdvantageScoreFormatter().apply(match.getPlayer1().getName());
+        if (match.isAdvantagePlayer2())
+            return new AdvantageScoreFormatter().apply(match.getPlayer2().getName());
+        if (match.isWonPointPlayer1())
+            return new WinScoreFormatter().apply(match.getPlayer1().getName());
+        return new WinScoreFormatter().apply(match.getPlayer2().getName());
     }
 }

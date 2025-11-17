@@ -1,7 +1,7 @@
 package kata;
 
 public interface ScoreCalculator {
-    boolean when(MatchScore matchScore);
+    boolean when(Match match);
 
-    String apply(MatchScore matchScore);
+    String apply(Match match);
 }

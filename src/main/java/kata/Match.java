@@ -1,12 +1,14 @@
 package kata;
 
-public class MatchScore {
+public class Match {
     private final Player player1;
     private final Player player2;
+    private final Score score;
 
-    public MatchScore(Player player1, Player player2) {
+    public Match(Player player1, Player player2, Score score) {
         this.player1 = player1;
         this.player2 = player2;
+        this.score = score;
     }
 
     public void increaseScoreOf(String playerName) {
@@ -14,31 +16,31 @@ public class MatchScore {
                 ? player1
                 : player2;
 
-        player.increaseScore();
+        player.increasePoint();
     }
 
     public boolean isTie() {
-        return player1.getScoreValue() == player2.getScoreValue();
+        return score.isTie(player1.getPoints(), player2.getPoints());
     }
 
     public boolean isAdvantageStage() {
-        return player1.getScoreValue() >= 4 || player2.getScoreValue() >= 4;
+        return score.isAdvantage(player1.getPoints(), player2.getPoints());
     }
 
     public boolean isRegular() {
-        return !isTie() && !isAdvantageStage();
+        return score.isRegular(player1.getPoints(), player2.getPoints());
     }
 
     public boolean isAdvantagePlayer2() {
-        return player1.getScoreValue() - player2.getScoreValue() == -1;
+        return player1.getPoints() - player2.getPoints() == -1;
     }
 
     public boolean isAdvantagePlayer1() {
-        return player1.getScoreValue() - player2.getScoreValue() == 1;
+        return player1.getPoints() - player2.getPoints() == 1;
     }
 
     public boolean isWonPointPlayer1() {
-        return player1.getScoreValue() - player2.getScoreValue() >= 2;
+        return player1.getPoints() - player2.getPoints() >= 2;
     }
 
     public Player getPlayer1() {

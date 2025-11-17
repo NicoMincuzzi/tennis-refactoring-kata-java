@@ -1,6 +1,6 @@
 package kata;
 
-public enum Point {
+public enum TennisPoint {
     LOVE("Love", 0),
     FIFTEEN("Fifteen", 1),
     THIRTY("Thirty", 2),
@@ -9,7 +9,7 @@ public enum Point {
     private final String text;
     private final int numberOfPoints;
 
-    Point(String text, int numberOfPoints) {
+    TennisPoint(String text, int numberOfPoints) {
         this.text = text;
         this.numberOfPoints = numberOfPoints;
     }
@@ -18,16 +18,12 @@ public enum Point {
         return text;
     }
 
-    public int getTextByNumberOfPoints() {
-        return numberOfPoints;
-    }
-
     public static String getTextByNumberOfPoints(int currentPoint) {
-        for (Point point : Point.values()) {
-            if (point.numberOfPoints == currentPoint) {
-                return point.getText();
+        for (TennisPoint tennisPoint : TennisPoint.values()) {
+            if (tennisPoint.numberOfPoints == currentPoint) {
+                return tennisPoint.getText();
             }
         }
-        return Point.FORTY.getText();
+        return TennisPoint.FORTY.getText();
     }
 }

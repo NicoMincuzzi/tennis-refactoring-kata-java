@@ -1,6 +1,7 @@
 package kata;
 
-public class AdvantageScoreFormatter {
+public class AdvantageScoreFormatter implements ScoreFormatter {
+    @Override
     public String apply(String... values) {
         String value = values[0];
 
