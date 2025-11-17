@@ -1,15 +1,8 @@
 package kata;
 
-import java.util.List;
-
 public class MatchScore {
     private final Player player1;
     private final Player player2;
-
-    private static final List<ScoreCalculator> calculateScoreSteps = List.of(new TieScoreCalculator(),
-            new AdvantageScoreCalculator(),
-            new RegularScoreCalculator()
-    );
 
     public MatchScore(Player player1, Player player2) {
         this.player1 = player1;
@@ -46,14 +39,6 @@ public class MatchScore {
 
     public boolean isWonPointPlayer1() {
         return player1.getScoreValue() - player2.getScoreValue() >= 2;
-    }
-
-    public String getCurrentScore() {
-        return calculateScoreSteps.stream()
-                .filter(scoreCalculator -> scoreCalculator.when(this))
-                .map(scoreCalculator -> scoreCalculator.apply(this))
-                .findFirst()
-                .orElseThrow();
     }
 
     public Player getPlayer1() {

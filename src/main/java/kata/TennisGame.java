@@ -1,8 +1,14 @@
 package kata;
 
+import java.util.List;
+
 public class TennisGame {
 
     private final MatchScore matchScore;
+    private static final List<ScoreCalculator> calculateScoreSteps = List.of(new TieScoreCalculator(),
+            new AdvantageScoreCalculator(),
+            new RegularScoreCalculator()
+    );
 
     public TennisGame(String player1Name, String player2Name) {
         Player player1 = new Player(player1Name);
@@ -16,6 +22,10 @@ public class TennisGame {
     }
 
     public String getScore() {
-        return this.matchScore.getCurrentScore();
+        return calculateScoreSteps.stream()
+                .filter(scoreCalculator -> scoreCalculator.when(matchScore))
+                .map(scoreCalculator -> scoreCalculator.apply(matchScore))
+                .findFirst()
+                .orElseThrow();
     }
 }
