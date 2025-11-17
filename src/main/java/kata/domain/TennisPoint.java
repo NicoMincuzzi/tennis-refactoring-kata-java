@@ -1,4 +1,4 @@
-package kata;
+package kata.domain;
 
 public enum TennisPoint {
     LOVE("Love", 0),

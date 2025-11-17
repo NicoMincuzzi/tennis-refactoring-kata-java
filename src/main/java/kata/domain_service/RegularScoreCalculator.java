@@ -1,4 +1,8 @@
-package kata;
+package kata.domain_service;
+
+import kata.infrastructure.RegularScoreFormatter;
+import kata.domain.Match;
+import kata.domain.TennisPoint;
 
 public class RegularScoreCalculator implements ScoreCalculator {
     @Override

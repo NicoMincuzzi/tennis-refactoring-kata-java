@@ -1,4 +1,4 @@
-package kata;
+package kata.infrastructure;
 
 public class AdvantageScoreFormatter implements ScoreFormatter {
     @Override

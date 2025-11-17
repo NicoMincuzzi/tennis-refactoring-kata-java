@@ -1,4 +1,4 @@
-package kata;
+package kata.infrastructure;
 
 public class WinScoreFormatter implements ScoreFormatter {
     public String apply(String... values) {

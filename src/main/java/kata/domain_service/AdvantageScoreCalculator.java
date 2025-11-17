@@ -1,4 +1,8 @@
-package kata;
+package kata.domain_service;
+
+import kata.infrastructure.AdvantageScoreFormatter;
+import kata.infrastructure.WinScoreFormatter;
+import kata.domain.Match;
 
 public class AdvantageScoreCalculator implements ScoreCalculator {
     @Override

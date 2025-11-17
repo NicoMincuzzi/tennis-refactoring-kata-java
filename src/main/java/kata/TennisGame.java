@@ -1,5 +1,13 @@
 package kata;
 
+import kata.domain.Match;
+import kata.domain.Player;
+import kata.domain.Score;
+import kata.domain_service.AdvantageScoreCalculator;
+import kata.domain_service.RegularScoreCalculator;
+import kata.domain_service.ScoreCalculator;
+import kata.domain_service.TieScoreCalculator;
+
 import java.util.List;
 
 public class TennisGame {

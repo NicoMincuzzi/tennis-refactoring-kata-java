@@ -1,4 +1,4 @@
-package kata;
+package kata.domain;
 
 import java.util.Objects;
 

@@ -1,4 +1,4 @@
-package kata;
+package kata.infrastructure;
 
 public class RegularScoreFormatter implements ScoreFormatter {
     public String apply(String... values) {

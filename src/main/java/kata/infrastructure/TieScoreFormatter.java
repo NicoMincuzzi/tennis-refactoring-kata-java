@@ -1,4 +1,6 @@
-package kata;
+package kata.infrastructure;
+
+import kata.domain.TennisPoint;
 
 public class TieScoreFormatter implements ScoreFormatter {
     public String apply(String... values) {

@@ -1,4 +1,4 @@
-package kata;
+package kata.domain;
 
 public class Score {
 
