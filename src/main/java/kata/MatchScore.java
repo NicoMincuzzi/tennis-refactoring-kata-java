@@ -25,19 +25,27 @@ public class MatchScore {
     }
 
     public boolean isTie() {
-        return player1.getScore() == player2.getScore();
+        return player1.getScoreValue() == player2.getScoreValue();
     }
 
-    public boolean isAdvantage() {
-        return player1.getScore() >= 4 || player2.getScore() >= 4;
+    public boolean isAdvantageStage() {
+        return player1.getScoreValue() >= 4 || player2.getScoreValue() >= 4;
     }
 
     public boolean isRegular() {
-        return !isTie() && !isAdvantage();
+        return !isTie() && !isAdvantageStage();
     }
 
-    public int getAdvantageScore() {
-        return player1.getScore() - player2.getScore();
+    public boolean isAdvantagePlayer2() {
+        return player1.getScoreValue() - player2.getScoreValue() == -1;
+    }
+
+    public boolean isAdvantagePlayer1() {
+        return player1.getScoreValue() - player2.getScoreValue() == 1;
+    }
+
+    public boolean isWonPointPlayer1() {
+        return player1.getScoreValue() - player2.getScoreValue() >= 2;
     }
 
     public String getCurrentScore() {

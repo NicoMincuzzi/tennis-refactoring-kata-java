@@ -1,0 +1,12 @@
+package kata;
+
+public class TieScoreFormatter {
+    public String apply(String... values) {
+        String value = values[0];
+
+        if (value.equals(Point.FORTY.getText())) {
+            return "Deuce";
+        }
+        return String.format("%s-All", value);
+    }
+}

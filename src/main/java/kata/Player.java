@@ -3,8 +3,8 @@ package kata;
 import java.util.Objects;
 
 public class Player {
-    private String name;
-    private Score score;
+    private final String name;
+    private final Score score;
 
     public Player(String name) {
         this.name = name;
@@ -15,7 +15,15 @@ public class Player {
         score.increase();
     }
 
-    public int getScore() {
+    public String getName() {
+        return name;
+    }
+
+    public Score getScore() {
+        return score;
+    }
+
+    public int getScoreValue() {
         return score.getValue();
     }
 
