@@ -12,11 +12,9 @@ public class TieScoreCalculator implements ScoreCalculator {
 
     @Override
     public String apply(Match match) {
-        int points = match.getPlayer1().getPoints();
+        String points = match.getPointPlayer1();
 
-        String numberOfPointsValue = TennisPoint.getTextByNumberOfPoints(points);
-
-        return new TieScoreFormatter().apply(numberOfPointsValue);
+        return match.getScore(new TieScoreFormatter(), points);
     }
 
 }

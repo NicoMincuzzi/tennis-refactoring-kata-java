@@ -2,7 +2,6 @@ package kata;
 
 import kata.domain.Match;
 import kata.domain.Player;
-import kata.domain.Score;
 import kata.domain_service.AdvantageScoreCalculator;
 import kata.domain_service.RegularScoreCalculator;
 import kata.domain_service.ScoreCalculator;
@@ -22,11 +21,11 @@ public class TennisGame {
         Player player1 = new Player(player1Name);
         Player player2 = new Player(player2Name);
 
-        this.match = new Match(player1, player2, new Score());
+        this.match = new Match(player1, player2);
     }
 
     public void wonPoint(String playerName) {
-        this.match.increaseScoreOf(playerName);
+        this.match.increasePointsOf(playerName);
     }
 
     public String getScore() {

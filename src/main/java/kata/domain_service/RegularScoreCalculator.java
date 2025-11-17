@@ -12,13 +12,9 @@ public class RegularScoreCalculator implements ScoreCalculator {
 
     @Override
     public String apply(Match match) {
-        int i1 = match.getPlayer1().getPoints();
-        int i2 = match.getPlayer2().getPoints();
+        String player1Points = match.getPointPlayer1();
+        String player2Points = match.getPointPlayer2();
 
-
-        String pointPlayer1 = TennisPoint.getTextByNumberOfPoints(i1);
-        String pointPlayer2 = TennisPoint.getTextByNumberOfPoints(i2);
-
-        return new RegularScoreFormatter().apply(pointPlayer1, pointPlayer2);
+        return match.getScore(new RegularScoreFormatter(), player1Points, player2Points);
     }
 }

@@ -19,10 +19,6 @@ public class Player {
         return name;
     }
 
-    public Point getScore() {
-        return point;
-    }
-
     public int getPoints() {
         return point.getValue();
     }
