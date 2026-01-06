@@ -1,15 +1,23 @@
 package kata;
 
+import kata.domain.Name;
+import kata.domain.Player;
+import kata.domain.Players;
+
+import java.util.Optional;
+
 public class TennisGame {
 
     private int m_score1 = 0;
     private int m_score2 = 0;
-    private String player1Name;
-    private String player2Name;
+
+    private final Players players;
 
     public TennisGame(String player1Name, String player2Name) {
-        this.player1Name = player1Name;
-        this.player2Name = player2Name;
+        Player player1 = new Player(new Name(player1Name));
+        Player player2 = new Player(new Name(player2Name));
+
+        players = new Players(player1, player2);
     }
 
     public void wonPoint(String playerName) {
