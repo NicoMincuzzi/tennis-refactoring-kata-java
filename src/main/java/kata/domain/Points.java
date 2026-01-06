@@ -12,6 +12,10 @@ public class Points {
     }
 
     public int increasePoints() {
-        return value++;
+        return value + 1;
+    }
+
+    public int getValue() {
+        return value;
     }
 }

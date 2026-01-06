@@ -1,96 +1,42 @@
 package kata;
 
+import kata.domain.Match;
 import kata.domain.Name;
 import kata.domain.Player;
 import kata.domain.Players;
+import kata.domainService.AdvantageScoreCalculator;
+import kata.domainService.RegularScoreCalculator;
+import kata.domainService.ScoreCalculator;
+import kata.domainService.TieScoreCalculator;
 
-import java.util.Optional;
+import java.util.List;
 
 public class TennisGame {
 
-    private int m_score1 = 0;
-    private int m_score2 = 0;
+    private final Match match;
 
-    private final Players players;
+    private static final List<ScoreCalculator> scoreCalculatorFlow = List.of(new TieScoreCalculator(),
+            new AdvantageScoreCalculator(), new RegularScoreCalculator());
 
     public TennisGame(String player1Name, String player2Name) {
         Player player1 = new Player(new Name(player1Name));
         Player player2 = new Player(new Name(player2Name));
 
-        players = new Players(player1, player2);
+        Players players = new Players(player1, player2);
+
+        match = new Match(players);
     }
 
     public void wonPoint(String playerName) {
-        if (playerName == "player1")
-            m_score1 += 1;
-        else
-            m_score2 += 1;
+        match.addWonPointTo(new Player(new Name(playerName)));
     }
 
     public String getScore() {
-        if (m_score1 == m_score2) {
-            return tieScore();
-        }
-        if (m_score1 >= 4 || m_score2 >= 4) {
-            return advantageScore();
-        }
-        return regularScore();
-    }
+        return scoreCalculatorFlow.stream()
+                .filter(scoreCalculator -> scoreCalculator.when(match))
+                .map(scoreCalculator -> scoreCalculator.calculate(match))
+                .findFirst()
+                .orElseThrow();
 
-    private String regularScore() {
-        String score = "";
-        int tempScore;
-        for (int i = 1; i < 3; i++) {
-            if (i == 1) tempScore = m_score1;
-            else {
-                score += "-";
-                tempScore = m_score2;
-            }
-            switch (tempScore) {
-                case 0:
-                    score += "Love";
-                    break;
-                case 1:
-                    score += "Fifteen";
-                    break;
-                case 2:
-                    score += "Thirty";
-                    break;
-                case 3:
-                    score += "Forty";
-                    break;
-            }
-        }
-        return score;
-    }
-
-    private String tieScore() {
-        String score;
-        switch (m_score1) {
-            case 0:
-                score = "Love-All";
-                break;
-            case 1:
-                score = "Fifteen-All";
-                break;
-            case 2:
-                score = "Thirty-All";
-                break;
-            default:
-                score = "Deuce";
-                break;
-
-        }
-        return score;
-    }
-
-    private String advantageScore() {
-        String score;
-        int minusResult = m_score1 - m_score2;
-        if (minusResult == 1) score = "Advantage player1";
-        else if (minusResult == -1) score = "Advantage player2";
-        else if (minusResult >= 2) score = "Win for player1";
-        else score = "Win for player2";
-        return score;
     }
 }

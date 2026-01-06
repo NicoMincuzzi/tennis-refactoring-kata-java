@@ -13,11 +13,46 @@ public class Players {
         playerList = Arrays.stream(player).collect(Collectors.toList());
     }
 
-    public Optional<Player> getWonPointPayers(Player wonPointPlayer) {
+    public Optional<Player> getWonPointPlayer(Player wonPointPlayer) {
         return playerList.stream()
                 .filter(player -> player.equals(wonPointPlayer))
                 .collect(Collectors.toList())
                 .stream()
                 .findFirst();
+    }
+
+    public boolean hasSamePoints() {
+        return playerList.stream()
+                .map(Player::currentPoints)
+                .distinct()
+                .count() == 1;
+    }
+
+    public boolean areOverFourPoints() {
+        return getCurrentPoints().stream()
+                .anyMatch(points -> points.getValue() >= 4);
+    }
+
+    public int getTiePoints() {
+        return playerList.stream()
+                .map(Player::currentPoints)
+                .distinct()
+                .findFirst()
+                .orElseThrow();
+    }
+
+    public List<Points> getCurrentPoints() {
+        return playerList.stream()
+                .map(Player::currentPoints)
+                .map(Points::new)
+                .collect(Collectors.toList());
+    }
+
+    public int getPointMargin() {
+        List<Integer> currentPoints = playerList.stream()
+                .map(Player::currentPoints)
+                .collect(Collectors.toList());
+
+        return currentPoints.get(0) - currentPoints.get(1);
     }
 }

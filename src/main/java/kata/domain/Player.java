@@ -16,6 +16,10 @@ public class Player {
         points = new Points(points.increasePoints());
     }
 
+    public int currentPoints() {
+        return points.getValue();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
