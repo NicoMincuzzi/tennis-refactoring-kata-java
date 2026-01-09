@@ -1,5 +1,7 @@
 package kata.domain;
 
+import kata.infrastructure.ScoreFormatter;
+
 import java.util.Objects;
 
 public class Player {
@@ -20,6 +22,10 @@ public class Player {
         return points.getValue();
     }
 
+    public String decorateNameBy(ScoreFormatter scoreFormatter) {
+        return name.nameEnricherBy(scoreFormatter);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -31,5 +37,4 @@ public class Player {
     public int hashCode() {
         return Objects.hashCode(name);
     }
-
 }

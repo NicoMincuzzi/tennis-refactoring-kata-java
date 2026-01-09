@@ -1,7 +1,8 @@
 package kata.domain;
 
 public class Points {
-    private int value;
+    private static final int ADVANTAGE_THRESHOLD = 4;
+    private final int value;
 
     public Points(int value) {
         this.value = value;
@@ -13,6 +14,10 @@ public class Points {
 
     public int increasePoints() {
         return value + 1;
+    }
+
+    public boolean isGreaterThanFour() {
+        return value >= ADVANTAGE_THRESHOLD;
     }
 
     public int getValue() {

@@ -40,4 +40,8 @@ public class Match {
 
         return new Score(currentPoints);
     }
+
+    public Player getPlayerByName(Name name) {
+        return players.getPlayerByName(new Player(name));
+    }
 }

@@ -2,8 +2,15 @@ package kata.domainService;
 
 import kata.domain.Match;
 import kata.domain.Score;
+import kata.infrastructure.ScoreFormatter;
 
 public class RegularScoreCalculator implements ScoreCalculator {
+    private final ScoreFormatter scoreFormatter;
+
+    public RegularScoreCalculator(ScoreFormatter scoreFormatter) {
+        this.scoreFormatter = scoreFormatter;
+    }
+
     @Override
     public boolean when(Match match) {
         return match.isRegularStage();
@@ -13,9 +20,9 @@ public class RegularScoreCalculator implements ScoreCalculator {
     public String calculate(Match match) {
         Score currentScore = match.getCurrentScore();
 
-        String score1 = currentScore.getScoreToText().get(0);
-        String score2 = currentScore.getScoreToText().get(1);
+        String score1 = currentScore.getScorePlayer1();
+        String score2 = currentScore.getScorePlayer2();
 
-        return String.format("%s-%s", score1, score2);
+        return scoreFormatter.apply(score1, score2);
     }
 }

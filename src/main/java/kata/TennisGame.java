@@ -8,6 +8,10 @@ import kata.domainService.AdvantageScoreCalculator;
 import kata.domainService.RegularScoreCalculator;
 import kata.domainService.ScoreCalculator;
 import kata.domainService.TieScoreCalculator;
+import kata.infrastructure.AdvantageScoreFormatter;
+import kata.infrastructure.RegularScoreFormatter;
+import kata.infrastructure.TieScoreFormatter;
+import kata.infrastructure.WinScoreFormatter;
 
 import java.util.List;
 
@@ -15,8 +19,10 @@ public class TennisGame {
 
     private final Match match;
 
-    private static final List<ScoreCalculator> scoreCalculatorFlow = List.of(new TieScoreCalculator(),
-            new AdvantageScoreCalculator(), new RegularScoreCalculator());
+    private static final List<ScoreCalculator> scoreCalculatorFlow = List.of(
+            new TieScoreCalculator(new TieScoreFormatter()),
+            new AdvantageScoreCalculator(new AdvantageScoreFormatter(), new WinScoreFormatter()),
+            new RegularScoreCalculator(new RegularScoreFormatter()));
 
     public TennisGame(String player1Name, String player2Name) {
         Player player1 = new Player(new Name(player1Name));

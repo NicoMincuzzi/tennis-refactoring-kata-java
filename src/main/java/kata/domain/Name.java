@@ -1,5 +1,7 @@
 package kata.domain;
 
+import kata.infrastructure.ScoreFormatter;
+
 import java.util.Objects;
 
 public class Name {
@@ -7,6 +9,10 @@ public class Name {
 
     public Name(String value) {
         this.value = value;
+    }
+
+    public String nameEnricherBy(ScoreFormatter scoreFormatter) {
+        return scoreFormatter.apply(value);
     }
 
     @Override

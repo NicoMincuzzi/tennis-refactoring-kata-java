@@ -1,8 +1,16 @@
 package kata.domainService;
 
 import kata.domain.Match;
+import kata.domain.TennisPoint;
+import kata.infrastructure.TieScoreFormatter;
 
-public class TieScoreCalculator implements ScoreCalculator{
+public class TieScoreCalculator implements ScoreCalculator {
+    private final TieScoreFormatter tieScoreFormatter;
+
+    public TieScoreCalculator(TieScoreFormatter tieScoreFormatter) {
+        this.tieScoreFormatter = tieScoreFormatter;
+    }
+
     @Override
     public boolean when(Match match) {
         return match.isTie();
@@ -10,22 +18,8 @@ public class TieScoreCalculator implements ScoreCalculator{
 
     @Override
     public String calculate(Match match) {
-        String score;
-        switch (match.getTiePoints()) {
-            case 0:
-                score = "Love-All";
-                break;
-            case 1:
-                score = "Fifteen-All";
-                break;
-            case 2:
-                score = "Thirty-All";
-                break;
-            default:
-                score = "Deuce";
-                break;
+        String pointToText = TennisPoint.toText(match.getTiePoints());
 
-        }
-        return score;
+        return tieScoreFormatter.apply(pointToText);
     }
 }

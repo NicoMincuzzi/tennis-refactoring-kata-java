@@ -30,7 +30,7 @@ public class Players {
 
     public boolean areOverFourPoints() {
         return getCurrentPoints().stream()
-                .anyMatch(points -> points.getValue() >= 4);
+                .anyMatch(Points::isGreaterThanFour);
     }
 
     public int getTiePoints() {
@@ -54,5 +54,12 @@ public class Players {
                 .collect(Collectors.toList());
 
         return currentPoints.get(0) - currentPoints.get(1);
+    }
+
+    public Player getPlayerByName(Player player) {
+        return playerList.stream()
+                .filter(p -> p.equals(player))
+                .findFirst()
+                .orElseThrow();
     }
 }

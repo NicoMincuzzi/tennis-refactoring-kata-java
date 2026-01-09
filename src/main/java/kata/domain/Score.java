@@ -11,10 +11,19 @@ public class Score {
         this.pointsList = pointsList;
     }
 
-    public List<String> getScoreToText() {
+    public String getScorePlayer1() {
+        return getScoreToText().get(0);
+    }
+
+    public String getScorePlayer2() {
+        return getScoreToText().get(1);
+    }
+
+    private List<String> getScoreToText() {
         return pointsList.stream()
                 .map(Points::getValue)
-                .map(PointEnum::from)
+                .map(TennisPoint::toText)
                 .collect(Collectors.toList());
     }
+
 }
